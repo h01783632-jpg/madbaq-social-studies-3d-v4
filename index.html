@@ -626,6 +626,121 @@
   .badge-name { font-weight: 900; font-size: 0.9rem; color: #fde68a; margin-bottom: 4px; }
   .badge-desc { font-size: 0.76rem; color: var(--text-sub); }
 
+  /* ===== HOLLYWOOD CINEMATIC MOTION ENGINE (V4.1) ===== */
+  .screen {
+    animation: cinemaScreenIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes cinemaScreenIn {
+    0% { opacity: 0; transform: perspective(1200px) translateY(22px) scale(0.97) rotateX(2deg); filter: blur(6px); }
+    100% { opacity: 1; transform: perspective(1200px) translateY(0) scale(1) rotateX(0deg); filter: blur(0); }
+  }
+
+  /* Living 3D Characters (Breathing + Floating + Rim Aura) */
+  .char-card {
+    position: relative; overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+  }
+  .char-card::after, .badge-card.unlocked::after, .btn-3d::after {
+    content: ""; position: absolute; top: -60%; left: -120%; width: 70%; height: 220%;
+    background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.26) 50%, transparent 80%);
+    transform: rotate(18deg);
+    pointer-events: none;
+    transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .char-card:hover::after, .badge-card.unlocked:hover::after, .btn-3d:hover::after {
+    left: 150%;
+  }
+  .char-img-wrap img {
+    animation: heroBreathe 3.8s ease-in-out infinite;
+    transform-origin: center bottom;
+    will-change: transform, filter;
+  }
+  .char-card.selected .char-img-wrap img {
+    animation: heroHeroicHover 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 12px 24px rgba(251,191,36,0.45));
+  }
+  @keyframes heroBreathe {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-5px) scale(1.025); }
+  }
+  @keyframes heroHeroicHover {
+    0%, 100% { transform: translateY(0px) scale(1.03) rotateZ(0deg); }
+    50% { transform: translateY(-8px) scale(1.06) rotateZ(-1deg); }
+  }
+
+  /* Falcon Mentor Soaring + Hud Avatar Pulse */
+  .guide-orb img, .victory-hero-img, .cert-hero-thumb {
+    animation: falconSoar 3.4s ease-in-out infinite;
+  }
+  @keyframes falconSoar {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-6px) rotate(2deg) scale(1.05); }
+  }
+  .hud-avatar {
+    animation: emblemAura 3.6s ease-in-out infinite;
+  }
+  @keyframes emblemAura {
+    0%, 100% { box-shadow: 0 0 14px rgba(251,191,36,0.45); }
+    50% { box-shadow: 0 0 26px rgba(251,191,36,0.85), 0 0 12px rgba(56,189,248,0.5); }
+  }
+
+  /* Hollywood Icon Choreography */
+  .icon-btn, .pill {
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+  }
+  .icon-btn:hover {
+    transform: translateY(-3px) scale(1.12) rotate(-4deg);
+    box-shadow: 0 8px 20px rgba(251,191,36,0.35);
+    border-color: var(--gold);
+  }
+  .pill:hover {
+    transform: translateY(-2px) scale(1.05);
+  }
+  .badge-card.unlocked .badge-ico {
+    display: inline-block;
+    animation: badgeFloat 2.8s ease-in-out infinite;
+  }
+  @keyframes badgeFloat {
+    0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+    50% { transform: translateY(-5px) scale(1.14) rotate(5deg); }
+  }
+
+  /* Floating Map Islands & Station Cards Stagger */
+  .island-node, .station-card {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+    animation: islandBob 4.4s ease-in-out infinite;
+  }
+  .island-node:nth-child(even), .station-card:nth-child(even) { animation-delay: -2.2s; }
+  .island-node:hover, .station-card:hover {
+    transform: translateY(-7px) scale(1.06);
+    filter: drop-shadow(0 16px 30px rgba(56,189,248,0.45));
+  }
+  @keyframes islandBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .btn-3d {
+    position: relative; overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  }
+  .btn-3d:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.03);
+  }
+  .btn-3d:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .screen, .char-img-wrap img, .guide-orb img, .victory-hero-img, .cert-hero-thumb,
+    .hud-avatar, .school-emblem-3d, .badge-card.unlocked .badge-ico,
+    .island-node, .station-card {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -3799,6 +3914,25 @@ if (reduceMotion || sessionStorage.getItem('madbaq_intro_seen')) {
 } else {
   openIntroTheater(false);
 }
+
+// ==================== V4.1: HOLLYWOOD 3D POINTER TILT ====================
+(function initHollywoodTilt() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('pointermove', (e) => {
+    const card = e.target.closest('.char-card, .badge-card, .station-card');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(900px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) translateY(-4px) scale(1.02)`;
+  });
+  document.addEventListener('pointerout', (e) => {
+    const card = e.target.closest('.char-card, .badge-card, .station-card');
+    if (card && !card.contains(e.relatedTarget)) {
+      card.style.transform = '';
+    }
+  });
+})();
 
 // Register Service Worker
 if ('serviceWorker' in navigator) {
