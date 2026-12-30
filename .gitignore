@@ -1,0 +1,5 @@
+node_modules/
+tmp_frames/
+qc_frames/
+verify_*.png
+*.tar.gz

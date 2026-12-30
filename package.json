@@ -1,0 +1,13 @@
+{
+  "name": "madbaq-social-studies-3d",
+  "version": "4.0.0",
+  "description": "مدرسة الشهيد أحمد محمد المدبق للتعليم الأساسي — المراجعة العامة لمنهج الدراسات الاجتماعية (النسخة العالمية 3D)",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

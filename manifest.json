@@ -1,0 +1,25 @@
+{
+  "name": "مدرسة الشهيد أحمد محمد المدبق للتعليم الأساسي — الدراسات الاجتماعية 3D",
+  "short_name": "مدرسة المدبق 3D",
+  "description": "المراجعة العامة لمنهج الدراسات الاجتماعية • الصف الأول الإعدادي • الترم الأول 2026/2027 • 113 بندًا",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04091a",
+  "theme_color": "#04091a",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
