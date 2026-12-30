@@ -27,16 +27,17 @@ html = html.replace(
   headMeta
 );
 
-// 2. Replace embedded base64 ASSETS with fast external /assets/ paths
+// 2. Embed base64 ASSETS so index.html works 100% standalone (even on file:// or subpaths)
+const b64 = (rel) => 'data:image/webp;base64,' + fs.readFileSync('/home/antigravity/madbaq-v4/assets/' + rel).toString('base64');
 const externalAssets = `const ASSETS = {
-  boy_idle: "/assets/boy_idle.webp",
-  boy_win: "/assets/boy_win.webp",
-  girl_idle: "/assets/girl_idle.webp",
-  girl_win: "/assets/girl_win.webp",
-  falcon: "/assets/falcon.webp",
-  world_map: "/assets/world_map.webp",
-  school_emblem: "/assets/school-emblem.webp",
-  school_logo_official: "/assets/school-logo-official.webp"
+  boy_idle: "${b64('boy_idle.webp')}",
+  boy_win: "${b64('boy_win.webp')}",
+  girl_idle: "${b64('girl_idle.webp')}",
+  girl_win: "${b64('girl_win.webp')}",
+  falcon: "${b64('falcon.webp')}",
+  world_map: "${b64('world_map.webp')}",
+  school_emblem: "${b64('school-emblem.webp')}",
+  school_logo_official: "${b64('school-logo-official.webp')}"
 };`;
 
 html = html.replace(/const ASSETS = \{.*?\};/s, externalAssets);
@@ -299,6 +300,28 @@ const v4CSS = `
     transform: translateY(1px) scale(0.98);
   }
 
+  /* Luxury 3D Frosted Glassmorphism Upgrade */
+  .glass-panel {
+    background: linear-gradient(145deg, rgba(255,255,255,0.16) 0%, rgba(16,32,72,0.46) 45%, rgba(6,13,34,0.68) 100%) !important;
+    backdrop-filter: blur(28px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    border: 1.5px solid rgba(255,255,255,0.32) !important;
+    box-shadow: 0 28px 65px rgba(0,0,0,0.58), inset 0 1.5px 0 rgba(255,255,255,0.48), inset 0 -2px 10px rgba(56,189,248,0.14) !important;
+  }
+  .island-node {
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.45), rgba(255,255,255,0.08) 55%, rgba(4,9,26,0.65) 100%) !important;
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.65), 0 0 24px rgba(56,189,248,0.35), inset 0 2px 4px rgba(255,255,255,0.65) !important;
+  }
+  .station-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(11,23,54,0.55)) !important;
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1.5px solid rgba(255,255,255,0.24) !important;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.35) !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .screen, .char-img-wrap img, .guide-orb img, .victory-hero-img, .cert-hero-thumb,
     .hud-avatar, .school-emblem-3d, .badge-card.unlocked .badge-ico,
@@ -314,7 +337,7 @@ html = html.replace('</style>', v4CSS + '\n</style>');
 // 5. Update HUD brand logo & title + 3-layer sound controls + badges button
 html = html.replace(
   /<div class="hud-avatar">[\s\S]*?<\/div>\s*<div>\s*<strong>[^<]*<\/strong>\s*<span id="hud-hero-label">[^<]*<\/span>\s*<\/div>/,
-  `<div class="hud-avatar"><img src="/assets/school-emblem.webp" alt="شعار المدرسة" /></div>
+  `<div class="hud-avatar"><img src="${b64('school-emblem.webp')}" alt="شعار المدرسة" /></div>
       <div>
         <strong>مدرسة الشهيد أحمد محمد المدبق</strong>
         <span id="hud-hero-label">الدراسات الاجتماعية 3D</span>
@@ -335,12 +358,12 @@ const introTheaterHTML = `
 <div id="intro-theater" role="dialog" aria-label="العرض الافتتاحي الرسمي" aria-modal="true">
   <div class="theater-frame">
     <button type="button" class="btn-skip-intro" id="btn-skip-intro">⏭ تخطّي المقدمة</button>
-    <video id="intro-video" playsinline preload="metadata" poster="/assets/school-logo-official.webp">
-      <source src="/assets/video/intro.mp4" type="video/mp4" />
-      <source src="/assets/video/intro.webm" type="video/webm" />
+    <video id="intro-video" playsinline preload="metadata" poster="${b64('school-logo-official.webp')}">
+      <source src="./assets/video/intro.mp4" type="video/mp4" />
+      <source src="./assets/video/intro.webm" type="video/webm" />
     </video>
     <div class="theater-cover" id="theater-cover">
-      <img class="theater-cover-bg" src="/assets/school-logo-official.webp" alt="شعار مدرسة الشهيد أحمد محمد المدبق الرسمي" />
+      <img class="theater-cover-bg" src="${b64('school-logo-official.webp')}" alt="شعار مدرسة الشهيد أحمد محمد المدبق الرسمي" />
       <div class="theater-cover-title">مدرسة الشهيد أحمد محمد المدبق للتعليم الأساسي</div>
       <div class="theater-cover-sub">إدارة شربين التعليمية — محافظة الدقهلية • المراجعة العامة للدراسات الاجتماعية 3D</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
@@ -460,7 +483,7 @@ const v4Script = `
 // ==================== V4: 3-LAYER AUDIO SYSTEM ====================
 let bgmOn = false;
 let voiceOn = true;
-const bgmAudio = new Audio('/assets/audio/bgm.mp3');
+const bgmAudio = new Audio('./assets/audio/bgm.mp3');
 bgmAudio.loop = true;
 bgmAudio.volume = 0.22;
 let currentVoice = null;
@@ -469,7 +492,7 @@ function playVoiceover(track) {
   if (!voiceOn) return;
   try {
     if (currentVoice) { currentVoice.pause(); currentVoice.currentTime = 0; }
-    currentVoice = new Audio('/assets/audio/' + track + '.mp3');
+    currentVoice = new Audio('./assets/audio/' + track + '.mp3');
     currentVoice.volume = 0.9;
     currentVoice.play().catch(() => {});
   } catch {}
